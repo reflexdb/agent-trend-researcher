@@ -1,0 +1,35 @@
+# Systemd service unit for the Agent Dev Trend Researcher
+# 
+# SETUP (Linux / VPS / cloud VM):
+#   1. Copy this file to /etc/systemd/system/agent-trend-researcher.service
+#   2. Edit WorkingDirectory and User to match your setup
+#   3. sudo systemctl daemon-reload
+#   4. sudo systemctl enable agent-trend-researcher
+#   5. sudo systemctl start agent-trend-researcher
+#   6. sudo journalctl -u agent-trend-researcher -f   (to tail logs)
+
+[Unit]
+Description=Agent Dev Trend Research Agent (Weekly Digest)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USERNAME
+WorkingDirectory=/path/to/agent_trend_researcher
+
+# Load .env automatically
+EnvironmentFile=/path/to/agent_trend_researcher/.env
+
+ExecStart=/path/to/your/venv/bin/python scheduler/run_weekly.py --time 08:00
+
+# Restart on crash, but not if it exits cleanly (e.g. manual stop)
+Restart=on-failure
+RestartSec=60
+
+# Logs go to journald; also written to agent_trend_researcher.log
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

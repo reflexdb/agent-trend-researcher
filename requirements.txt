@@ -1,0 +1,8 @@
+# Core ADK framework (Python 3.11+ required)
+google-adk>=1.0.0
+
+# Google Generative AI client (transitive, pinned for stability)
+google-generativeai>=0.8.0
+
+# Environment variable loading
+python-dotenv>=1.0.0
